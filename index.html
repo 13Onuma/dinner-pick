@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>Dinner Pick | 今日の夜ごはん</title>
+
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("dinnerPickTheme");
+            if (savedTheme === "dark") {
+                document.documentElement.dataset.theme = "dark";
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-brand">
+            <h1>Dinner Pick</h1>
+            <p>今日の夜ごはん、何にする？</p>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="ダークモードに切り替え">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-label">ダークモード</span>
+        </button>
+    </header>
+
+    <main class="main">
+
+        <section class="intro">
+            <span class="eyebrow">TONIGHT'S MENU</span>
+            <h2>今日のメニューを決めよう。</h2>
+            <p>ジャンルを選ぶだけ。あとはDinner Pickにおまかせ。</p>
+        </section>
+
+        <section class="genre-section">
+            <h3>料理ジャンルを選択</h3>
+            <div id="genreList" class="genre-list"></div>
+        </section>
+
+        <section class="result-section">
+            <div id="resultCard" class="result-card">
+                <div class="card-placeholder">
+                    <span>🍽️</span>
+                    <p>ジャンルを選んで抽選しよう！</p>
+                </div>
+            </div>
+
+            <button id="pickButton" class="pick-button">
+                料理を選ぶ
+            </button>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>DINNER PICK</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="meal-mode.js"></script>
+    <script src="nutrition-graph.js"></script>
+
+    <script>
+        (() => {
+            const toggle = document.getElementById("themeToggle");
+            const icon = toggle.querySelector(".theme-icon");
+            const label = toggle.querySelector(".theme-label");
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+
+            function updateThemeButton() {
+                const isDark = document.documentElement.dataset.theme === "dark";
+
+                icon.textContent = isDark ? "☀️" : "🌙";
+                label.textContent = isDark ? "ライトモード" : "ダークモード";
+
+                toggle.setAttribute(
+                    "aria-label",
+                    isDark ? "ライトモードに切り替え" : "ダークモードに切り替え"
+                );
+
+                themeColor.content = isDark ? "#17231f" : "#ffffff";
+            }
+
+            toggle.addEventListener("click", () => {
+                const isDark = document.documentElement.dataset.theme !== "dark";
+
+                if (isDark) {
+                    document.documentElement.dataset.theme = "dark";
+                    localStorage.setItem("dinnerPickTheme", "dark");
+                } else {
+                    delete document.documentElement.dataset.theme;
+                    localStorage.setItem("dinnerPickTheme", "light");
+                }
+
+                updateThemeButton();
+            });
+
+            updateThemeButton();
+        })();
+    </script>
+
+</body>
+
+</html>
