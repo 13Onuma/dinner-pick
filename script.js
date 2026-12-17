@@ -1054,10 +1054,10 @@ function getAvailableDishes() {
 }
 
 
+
 /* ========================================
    14. PICK DISH
 ======================================== */
-
 
 async function pickDish() {
     if (isPicking) return;
@@ -1116,8 +1116,20 @@ async function pickDish() {
             </div>
 
             ${renderNutritionGraph(nutrition, result.name, result.genre)}
+
+            <button
+                type="button"
+                class="recipe-open-button"
+                id="recipeOpenButton"
+            >
+                🍳 作り方を見る
+            </button>
         </div>
     `;
+
+    document.getElementById("recipeOpenButton").addEventListener("click", () => {
+        showRecipe(result.name);
+    });
 
     resultCard.classList.remove("is-shuffling");
 
@@ -1137,3 +1149,69 @@ pickButton.addEventListener("click", pickDish);
 
 createFilterUI();
 displayGenres();
+/* ========================================
+   RECIPE DISPLAY
+======================================== */
+
+function showRecipe(dishName) {
+     console.log("クリックされた料理名:", dishName);
+    console.log("レシピデータ:", recipes[dishName]);
+    const recipe = recipes[dishName];
+
+    if (!recipe) {
+        alert("この料理のレシピは準備中です。");
+        return;
+    }
+
+    const ingredients = recipe.ingredients
+        .map(item => `<li>${item}</li>`)
+        .join("");
+
+    const steps = recipe.steps
+        .map((step, index) => `
+            <li>
+                <span class="recipe-step-number">${index + 1}</span>
+                <span>${step}</span>
+            </li>
+        `)
+        .join("");
+
+    const recipeHTML = `
+        <div class="recipe-overlay" id="recipeOverlay">
+            <div class="recipe-modal">
+                <button class="recipe-close" id="recipeClose" type="button">×</button>
+
+                <p class="recipe-eyebrow">COOKING RECIPE</p>
+                <h2>${dishName}</h2>
+
+                <p class="recipe-time">
+                    調理時間：${recipe.time || "目安"}
+                    ／ ${recipe.servings || "分量はレシピを参照"}
+                </p>
+
+                <h3>材料</h3>
+                <ul class="recipe-ingredients">
+                    ${ingredients}
+                </ul>
+
+                <h3>作り方</h3>
+                <ol class="recipe-steps">
+                    ${steps}
+                </ol>
+            </div>
+        </div>
+    `;
+
+    document.getElementById("recipeOverlay")?.remove();
+    document.body.insertAdjacentHTML("beforeend", recipeHTML);
+
+    document.getElementById("recipeClose").addEventListener("click", () => {
+        document.getElementById("recipeOverlay")?.remove();
+    });
+
+    document.getElementById("recipeOverlay").addEventListener("click", event => {
+        if (event.target.id === "recipeOverlay") {
+            event.currentTarget.remove();
+        }
+    });
+}
