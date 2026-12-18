@@ -158,12 +158,66 @@ function createMealModeUI() {
 }
 
 
+
 /* ========================================
    02. MAIN DISH CANDIDATES
 ======================================== */
 
+// メイン料理として扱わない料理
+const mealExcludedMains = [
+    "焼きナス",
+    "厚揚げの味噌焼き",
+    "野菜炒め",
+    "大根サラダ",
+    "トマトサラダ",
+    "ポテトサラダ",
+    "ブロッコリーのサラダ",
+    "ほうれん草のおひたし",
+    "きゅうりの浅漬け",
+    "もやしのナムル",
+    "なすの煮浸し",
+    "冷奴",
+    "だし巻き卵",
+    "卵焼き",
+    "きのこのバターソテー",
+    "キャベツの塩昆布和え",
+    "にんじんしりしり"
+];
+
+// メイン料理として成立するか判定
+function isMealMainCandidate(item) {
+    const name = item.name;
+    const genre = item.genre;
+
+    if (mealExcludedMains.includes(name)) return false;
+
+    // 麺・丼・鍋は基本的にメインとして扱う
+    if (["麺類", "丼もの", "鍋料理"].includes(genre)) {
+        return true;
+    }
+
+    // メイン食材が肉・魚・海鮮
+    const ingredients = getMainIngredients(name, genre);
+
+    const hasProtein = ingredients.some(ingredient =>
+        ["鶏肉", "豚肉", "牛肉", "ひき肉", "魚", "エビ・イカ"].includes(ingredient)
+    );
+
+    if (hasProtein) return true;
+
+    // 食材判定だけでは拾えない主菜
+    const mainDishPattern =
+        /麻婆豆腐|豆腐ハンバーグ|豆腐ステーキ|お好み焼き|チヂミ|たこ焼き|焼きそば|オムライス|カレー|グラタン|ドリア|餃子|ビビンバ/;
+
+    return mainDishPattern.test(name);
+}
+
+
 function getMealMainCandidates() {
     let candidates = getAvailableDishes();
+
+    // 主菜として成立する料理だけにする
+    candidates = candidates.filter(isMealMainCandidate);
 
     if (mealMainType === "肉") {
         candidates = candidates.filter(item =>
@@ -189,9 +243,118 @@ function getMealMainCandidates() {
    03. SIDE DISH SELECTION
 ======================================== */
 
-function chooseMealSide(pool, usedNames) {
-    let candidates = pool.filter(item => !usedNames.has(item.name));
+// メイン料理のジャンル・味付けを判定
+function getMealCuisine(item) {
+    const name = item.name;
 
+    if (/麻婆|青椒|回鍋|油淋|酢豚|エビチリ|中華|八宝菜/.test(name)) {
+        return "中華";
+    }
+
+    if (/キムチ|プルコギ|チヂミ|ビビンバ|ヤンニョム/.test(name)) {
+        return "韓国";
+    }
+
+    if (/ハンバーグ|ステーキ|ソテー|ムニエル|グラタン|ドリア|オムライス|カレー|シチュー|タンドリー/.test(name)) {
+        return "洋食";
+    }
+
+    return "和食";
+}
+
+
+// メインと副菜の食材重複を確認
+function hasIngredientOverlap(mainItem, sideItem) {
+    if (!mainItem || !sideItem) return false;
+
+    const mainIngredients = getMainIngredients(
+        mainItem.name,
+        mainItem.genre
+    );
+
+    return sideItem.ingredients.some(ingredient =>
+        mainIngredients.includes(ingredient)
+    );
+}
+
+
+// 副菜・汁物の相性スコア
+function getSideCompatibilityScore(item, mainItem, role) {
+    let score = 0;
+
+    if (!mainItem) return score;
+
+    const cuisine = getMealCuisine(mainItem);
+    const name = item.name;
+
+    // 同じ食材が重なる料理は避ける
+    if (hasIngredientOverlap(mainItem, item)) {
+        score -= 5;
+    }
+
+    // 和食
+    if (cuisine === "和食") {
+        if (/おひたし|浅漬け|冷奴|煮浸し|味噌汁|豚汁|だし巻き/.test(name)) {
+            score += 5;
+        }
+
+        if (/コンソメ|バター/.test(name)) {
+            score -= 2;
+        }
+    }
+
+    // 中華
+    if (cuisine === "中華") {
+        if (/ナムル|塩昆布|卵スープ|中華スープ|わかめスープ/.test(name)) {
+            score += 5;
+        }
+
+        if (/味噌汁|豚汁/.test(name)) {
+            score -= 2;
+        }
+    }
+
+    // 韓国
+    if (cuisine === "韓国") {
+        if (/ナムル|浅漬け|塩昆布|卵スープ|わかめスープ/.test(name)) {
+            score += 5;
+        }
+
+        if (/味噌汁|豚汁/.test(name)) {
+            score -= 1;
+        }
+    }
+
+    // 洋食
+    if (cuisine === "洋食") {
+        if (/ポテトサラダ|ブロッコリー|トマト|きのこ|コンソメ|野菜スープ/.test(name)) {
+            score += 5;
+        }
+
+        if (/味噌汁|豚汁|浅漬け/.test(name)) {
+            score -= 3;
+        }
+    }
+
+    // 汁物の役割に合う料理を優先
+    if (role === "汁物") {
+        if (/スープ|味噌汁|豚汁/.test(name)) {
+            score += 3;
+        }
+    }
+
+    return score;
+}
+
+
+function chooseMealSide(pool, usedNames, mainItem, role) {
+    let candidates = pool.filter(item =>
+        !usedNames.has(item.name)
+    );
+
+    if (candidates.length === 0) return null;
+
+    // 選択した食材条件をできるだけ反映
     if (selectedIngredients.length > 0) {
         const matched = candidates.filter(item =>
             item.ingredients.some(ingredient =>
@@ -199,32 +362,50 @@ function chooseMealSide(pool, usedNames) {
             )
         );
 
-        if (matched.length > 0) candidates = matched;
+        if (matched.length > 0) {
+            candidates = matched;
+        }
     }
 
+    // 調理時間
     if (selectedTime !== "制限なし") {
         const limit = Number(selectedTime.replace("分以内", ""));
         const matched = candidates.filter(item => item.time <= limit);
 
-        if (matched.length > 0) candidates = matched;
+        if (matched.length > 0) {
+            candidates = matched;
+        }
     }
 
+    // 予算
     if (selectedBudget !== "制限なし") {
         const limit = Number(selectedBudget.replace("円以内", ""));
         const matched = candidates.filter(item => item.budget <= limit);
 
-        if (matched.length > 0) candidates = matched;
+        if (matched.length > 0) {
+            candidates = matched;
+        }
     }
 
-    if (candidates.length === 0) {
-        candidates = pool.filter(item => !usedNames.has(item.name));
-    }
+    // メインとの相性で並べる
+    const scored = candidates.map(item => ({
+        item,
+        score: getSideCompatibilityScore(item, mainItem, role)
+    }));
 
-    if (candidates.length === 0) return null;
+    scored.sort((a, b) => b.score - a.score);
 
-    return candidates[Math.floor(Math.random() * candidates.length)];
+    // 上位候補からランダムに選ぶ
+    const topScore = scored[0].score;
+
+    const bestCandidates = scored
+        .filter(item => item.score >= topScore - 2)
+        .map(item => item.item);
+
+    return bestCandidates[
+        Math.floor(Math.random() * bestCandidates.length)
+    ];
 }
-
 
 /* ========================================
    04. MEAL SLOT
@@ -241,8 +422,16 @@ function getMealPool(role) {
 }
 
 function createMealItem(item, role, kept = false) {
+    const info = item.info || item;
+
     return {
         ...item,
+        time: Number(info.time) || 0,
+        budget: Number(info.budget) || 0,
+        calories: Number(item.nutrition?.calories) || Number(item.calories) || 0,
+        fat: Number(item.nutrition?.fat) || Number(item.fat) || 0,
+        protein: Number(item.nutrition?.protein) || Number(item.protein) || 0,
+        carbs: Number(item.nutrition?.carbs) || Number(item.carbs) || 0,
         role,
         nutrition: role === "メイン" ? item.nutrition : item,
         genre: item.genre || role,
