@@ -1392,21 +1392,3 @@ function showRecipe(dishName) {
         }
     });
 }
-window.addEventListener("load", () => {
-    const recipeCheckMissing = [...new Set(
-        Object.values(dishes).flat()
-    )].filter(name => !recipes[name]);
-
-    const batchSize = 10;
-
-    alert("レシピ未登録：" + recipeCheckMissing.length + "件");
-
-    for (let i = 0; i < recipeCheckMissing.length; i += batchSize) {
-        const batch = recipeCheckMissing.slice(i, i + batchSize);
-
-        alert(
-            (i + 1) + "〜" + (i + batch.length) + "件目\n\n" +
-            batch.join("\n")
-        );
-    }
-});
