@@ -1,0 +1,642 @@
+
+/* ========================================
+   DINNER PICK - MOOD DIAGNOSIS
+   BLUE / NAVY DESIGN
+======================================== */
+
+:root {
+    --mood-accent: #2563eb;
+    --mood-accent-light: #38bdf8;
+    --mood-accent-soft: rgba(37, 99, 235, 0.09);
+    --mood-text: #172554;
+    --mood-subtext: #64748b;
+    --mood-card: #ffffff;
+    --mood-border: #dbe4f0;
+    --mood-soft: #f1f5f9;
+}
+
+[data-theme="dark"] {
+    --mood-accent: #60a5fa;
+    --mood-accent-light: #38bdf8;
+    --mood-accent-soft: rgba(56, 189, 248, 0.13);
+    --mood-text: #f1f5f9;
+    --mood-subtext: #cbd5e1;
+    --mood-card: #111c32;
+    --mood-border: #334155;
+    --mood-soft: #1e293b;
+}
+
+/* ページ */
+
+.mood-main {
+    width: min(100% - 32px, 760px);
+    margin: 0 auto;
+    padding-bottom: 70px;
+    color: var(--mood-text);
+}
+
+.mood-main .intro {
+    text-align: center;
+    margin: 45px auto 35px;
+}
+
+.mood-main .intro h2 {
+    margin-bottom: 12px;
+    color: var(--mood-text);
+}
+
+.mood-main .intro p {
+    color: var(--mood-subtext);
+    line-height: 1.8;
+}
+
+/* 戻るボタン */
+
+.mood-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border: 1px solid var(--mood-border);
+    border-radius: 12px;
+    color: var(--mood-text);
+    background: var(--mood-card);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.mood-back:hover {
+    transform: translateY(-2px);
+    border-color: var(--mood-accent);
+}
+
+/* 診断エリア */
+
+.diagnosis-area,
+.diagnosis-result {
+    padding: 30px;
+    border: 1px solid var(--mood-border);
+    border-radius: 22px;
+    background: var(--mood-card);
+    color: var(--mood-text);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+}
+
+.diagnosis-heading {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.diagnosis-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--mood-accent-light);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.diagnosis-heading h3 {
+    margin: 0;
+    color: var(--mood-text);
+    font-size: 23px;
+}
+
+/* 進捗 */
+
+.question-progress {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: var(--mood-subtext);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--mood-soft);
+}
+
+.progress-bar {
+    width: 14.285%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #38bdf8
+    );
+    transition: width 0.3s ease;
+}
+
+/* 質問 */
+
+.question-container {
+    min-height: 260px;
+    padding: 35px 5px 20px;
+    color: var(--mood-text);
+}
+
+.question-loading {
+    padding: 60px 0;
+    color: var(--mood-subtext);
+    text-align: center;
+}
+
+.question-number {
+    margin-bottom: 12px;
+    color: var(--mood-accent-light);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.question-title {
+    margin: 0 0 12px;
+    color: var(--mood-text);
+    font-size: 22px;
+    line-height: 1.5;
+}
+
+.question-description {
+    margin: 0 0 25px;
+    color: var(--mood-subtext);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* 回答ボタン */
+
+.answer-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.answer-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 14px 16px;
+    border: 1px solid var(--mood-border);
+    border-radius: 14px;
+    background: var(--mood-card);
+    color: var(--mood-text);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.answer-option:hover {
+    transform: translateY(-2px);
+    border-color: var(--mood-accent);
+    background: var(--mood-accent-soft);
+}
+
+.answer-option.selected {
+    border-color: var(--mood-accent);
+    background: var(--mood-accent-soft);
+    box-shadow: inset 0 0 0 1px var(--mood-accent);
+}
+
+.answer-option:focus-visible {
+    outline: 3px solid rgba(56, 189, 248, 0.3);
+    outline-offset: 3px;
+}
+
+.answer-icon {
+    display: flex;
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: var(--mood-soft);
+    font-size: 20px;
+}
+
+.answer-text {
+    color: var(--mood-text);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* 戻る・次へ */
+
+.question-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.back-question,
+.next-question {
+    min-width: 115px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.back-question {
+    border: 1px solid var(--mood-border);
+    background: var(--mood-card);
+    color: var(--mood-text);
+}
+
+.next-question {
+    margin-left: auto;
+    border: none;
+    background: linear-gradient(135deg, #2563eb, #0891b2);
+    color: #ffffff;
+}
+
+.back-question:hover:not(:disabled),
+.next-question:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.back-question:disabled,
+.next-question:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* 結果 */
+
+.diagnosis-result[hidden] {
+    display: none;
+}
+
+.result-heading {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.result-heading .result-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--mood-accent-light);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.result-heading h3 {
+    margin: 0 0 10px;
+    color: var(--mood-text);
+    font-size: 25px;
+}
+
+.result-heading p {
+    margin: 0;
+    color: var(--mood-subtext);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* おすすめ料理 */
+
+.recommend-list {
+    display: grid;
+    gap: 15px;
+}
+
+.recommend-card {
+    position: relative;
+    padding: 22px;
+    overflow: hidden;
+    border: 1px solid var(--mood-border);
+    border-radius: 16px;
+    background: var(--mood-card);
+    color: var(--mood-text);
+}
+
+.recommend-card:first-child {
+    border-color: var(--mood-accent);
+    background: var(--mood-accent-soft);
+}
+
+.recommend-rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 54px;
+    margin-bottom: 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: var(--mood-soft);
+    color: var(--mood-subtext);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.recommend-card:first-child .recommend-rank {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.recommend-name {
+    margin: 0 0 10px;
+    color: var(--mood-text);
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+.recommend-reason {
+    margin: 0 0 15px;
+    color: var(--mood-subtext);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.recommend-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 17px;
+}
+
+.recommend-tag {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: var(--mood-soft);
+    color: var(--mood-subtext);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* レシピボタン */
+
+.recipe-open-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #0891b2);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.recipe-open-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+/* レシピ詳細 */
+
+.recipe-detail {
+    display: none;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--mood-border);
+    color: var(--mood-text);
+}
+
+.recipe-detail.is-open {
+    display: block;
+}
+
+.recipe-detail h4 {
+    margin: 18px 0 10px;
+    color: var(--mood-text);
+}
+
+.recipe-ingredients,
+.recipe-steps {
+    padding-left: 22px;
+    color: var(--mood-subtext);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.recipe-meta {
+    display: flex;
+    gap: 15px;
+    color: var(--mood-subtext);
+    font-size: 13px;
+}
+
+/* 該当料理なし */
+
+.no-recommendations {
+    padding: 35px 20px;
+    border: 1px dashed var(--mood-border);
+    border-radius: 15px;
+    text-align: center;
+}
+
+.no-recommendations strong {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--mood-text);
+    font-size: 17px;
+}
+
+.no-recommendations p {
+    margin: 0;
+    color: var(--mood-subtext);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 結果操作 */
+
+.result-actions {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.retry-diagnosis {
+    width: 100%;
+    min-height: 48px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #0891b2);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.retry-diagnosis:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.result-home {
+    display: block;
+    padding: 12px;
+    color: var(--mood-subtext);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.result-home:hover {
+    color: var(--mood-accent-light);
+}
+
+/* フッター */
+
+.mood-main + .footer span {
+    display: block;
+    margin-top: 5px;
+    color: var(--mood-subtext);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+/* ダークモードの文字色を明示 */
+
+[data-theme="dark"] .mood-main,
+[data-theme="dark"] .mood-main h2,
+[data-theme="dark"] .mood-main h3,
+[data-theme="dark"] .mood-main h4,
+[data-theme="dark"] .mood-main p,
+[data-theme="dark"] .mood-main li,
+[data-theme="dark"] .mood-main span {
+    color: var(--mood-text);
+}
+
+[data-theme="dark"] .mood-main .intro p,
+[data-theme="dark"] .question-description,
+[data-theme="dark"] .recommend-reason,
+[data-theme="dark"] .recipe-ingredients,
+[data-theme="dark"] .recipe-steps,
+[data-theme="dark"] .recipe-meta {
+    color: var(--mood-subtext);
+}
+
+/* アニメーション */
+
+@keyframes moodFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.question-container,
+.recommend-card {
+    animation: moodFadeIn 0.35s ease both;
+}
+
+/* スマートフォン */
+
+@media (max-width: 600px) {
+    .mood-main {
+        width: min(100% - 24px, 760px);
+    }
+
+    .mood-main .intro {
+        margin: 30px auto 25px;
+    }
+
+    .mood-main .intro h2 {
+        font-size: 23px;
+    }
+
+    .diagnosis-area,
+    .diagnosis-result {
+        padding: 20px 16px;
+        border-radius: 17px;
+    }
+
+    .diagnosis-heading h3 {
+        font-size: 20px;
+    }
+
+    .question-container {
+        min-height: 250px;
+        padding: 28px 0 15px;
+    }
+
+    .question-title {
+        font-size: 19px;
+    }
+
+    .answer-options {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .answer-option {
+        min-height: 58px;
+        padding: 11px 13px;
+    }
+
+    .question-buttons {
+        margin-top: 12px;
+    }
+
+    .back-question,
+    .next-question {
+        min-width: 100px;
+        min-height: 45px;
+        padding: 10px 16px;
+    }
+
+    .recommend-card {
+        padding: 18px;
+    }
+
+    .recommend-name {
+        font-size: 17px;
+    }
+
+    .result-heading h3 {
+        font-size: 22px;
+    }
+
+    .mood-back {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+}
+
+/* 動きを抑える設定 */
+
+@media (prefers-reduced-motion: reduce) {
+    .question-container,
+    .recommend-card {
+        animation: none;
+    }
+
+    .answer-option,
+    .back-question,
+    .next-question,
+    .recipe-open-button,
+    .retry-diagnosis {
+        transition: none;
+    }
+}

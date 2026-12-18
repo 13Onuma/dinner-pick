@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>気分診断 | Dinner Pick</title>
+
+    <!-- ホーム画面のテーマ設定を引き継ぐ -->
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("dinnerPickTheme");
+
+            if (savedTheme === "dark") {
+                document.documentElement.dataset.theme = "dark";
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mood-diagnosis.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-brand">
+            <h1>Dinner Pick</h1>
+            <p>今日の気分診断</p>
+        </div>
+
+        <a href="index.html" class="mood-back">
+            ← トップへ戻る
+        </a>
+    </header>
+
+    <main class="main mood-main">
+
+        <section class="intro">
+            <span class="eyebrow">MOOD DIAGNOSIS</span>
+
+            <h2>今日の気分を診断しよう。</h2>
+
+            <p>
+                7つの質問に答えるだけ。
+                今夜の気分にぴったりな料理を見つけよう。
+            </p>
+        </section>
+
+        <section id="diagnosisArea" class="diagnosis-area">
+
+            <div class="diagnosis-heading">
+                <span class="diagnosis-label">YOUR DINNER STYLE</span>
+                <h3>あなたの今の気分は？</h3>
+            </div>
+
+            <div class="question-progress">
+                <span id="questionProgress">質問 1 / 7</span>
+                <span id="progressPercent">14%</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+
+            <div id="questionContainer" class="question-container">
+                <div class="question-loading">
+                    診断を準備しています...
+                </div>
+            </div>
+
+            <div class="question-buttons">
+                <button
+                    id="backQuestion"
+                    class="back-question"
+                    type="button"
+                    disabled
+                >
+                    戻る
+                </button>
+
+                <button
+                    id="nextQuestion"
+                    class="next-question"
+                    type="button"
+                    disabled
+                >
+                    次へ
+                </button>
+            </div>
+
+        </section>
+
+        <section
+            id="diagnosisResult"
+            class="diagnosis-result"
+            hidden
+        >
+            <div id="resultContainer"></div>
+
+            <div class="result-actions">
+                <button
+                    id="retryDiagnosis"
+                    class="retry-diagnosis"
+                    type="button"
+                >
+                    もう一度診断する
+                </button>
+
+                <a href="index.html" class="result-home">
+                    トップページへ戻る
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>DINNER PICK</p>
+        <span>FIND YOUR TONIGHT'S FAVORITE.</span>
+    </footer>
+
+    <script src="recipes.js"></script>
+    <script src="script.js"></script>
+    <script src="mood-diagnosis.js"></script>
+
+</body>
+</html>
