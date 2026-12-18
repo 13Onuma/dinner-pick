@@ -38,13 +38,30 @@
         <section class="intro">
             <span class="eyebrow">TONIGHT'S MENU</span>
             <h2>今日のメニューを決めよう。</h2>
-            <p>ジャンルを選ぶだけ。あとはDinner Pickにおまかせ。</p>
         </section>
+        
+
+<section class="diagnosis-entry">
+    <a href="mood-diagnosis.html" class="diagnosis-button">
+        <div class="diagnosis-button-icon">🍽️</div>
+
+        <div class="diagnosis-button-text">
+            <h3>今日の気分から夕食を探す</h3>
+            <p>7つの質問で、ぴったりの料理を見つけよう！</p>
+        </div>
+
+        <div class="diagnosis-button-arrow">→</div>
+    </a>
+</section>
+
 
         <section class="genre-section">
-            <h3>料理ジャンルを選択</h3>
-            <div id="genreList" class="genre-list"></div>
-        </section>
+    <h3>
+        料理ジャンルを選択
+        <span class="genre-hint">複数選択OK・未選択なら全ジャンル</span>
+    </h3>
+    <div id="genreList" class="genre-list"></div>
+</section>
 
         <section class="result-section">
             <div id="resultCard" class="result-card">
@@ -67,6 +84,7 @@
 
     <script src="recipes.js"></script>
 <script src="script.js"></script>
+<script src="mood-diagnosis.js"></script>
 <script src="meal-mode.js"></script>
 <script src="nutrition-graph.js"></script>
 
